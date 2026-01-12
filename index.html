@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tense & Verb Master - Mobile App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4361ee">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">
+                <span class="en-text">Loading Master App...</span>
+                <span class="bn-text">মাস্টার অ্যাপ লোড হচ্ছে...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-top">
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-language"></i>
+                <span>Verb<span class="logo-highlight">Master</span></span>
+            </div>
+            <button class="lang-btn" id="langToggleBtn">
+                <span class="en-text">EN</span>
+                <span class="bn-text">বাং</span>
+            </button>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="nav-header">
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="user-info">
+                    <h3>SSC Student</h3>
+                    <p>Bangladesh</p>
+                </div>
+            </div>
+            <button class="close-nav" id="closeNav">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#home" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span class="en-text">Home</span>
+                <span class="bn-text">হোম</span>
+            </a>
+            <a href="#tenses" class="nav-item">
+                <i class="fas fa-layer-group"></i>
+                <span class="en-text">All Tenses</span>
+                <span class="bn-text">সমস্ত টেন্স</span>
+            </a>
+            <a href="#passive" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span class="en-text">Passive Voice</span>
+                <span class="bn-text">প্যাসিভ ভয়েস</span>
+            </a>
+            <a href="#verbs" class="nav-item">
+                <i class="fas fa-infinity"></i>
+                <span class="en-text">Right Form of Verbs</span>
+                <span class="bn-text">ক্রিয়ার সঠিক রূপ</span>
+            </a>
+            <a href="#practice" class="nav-item">
+                <i class="fas fa-pencil-alt"></i>
+                <span class="en-text">Practice</span>
+                <span class="bn-text">অনুশীলন</span>
+            </a>
+            <a href="#future" class="nav-item">
+                <i class="fas fa-upload"></i>
+                <span class="en-text">Upload New</span>
+                <span class="bn-text">নতুন আপলোড</span>
+            </a>
+        </div>
+        
+        <div class="nav-footer">
+            <div class="app-version">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered v1.0</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+                <span class="en-text">Dark Mode</span>
+                <span class="bn-text">ডার্ক মোড</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Overlay for closing menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Home Section -->
+        <section class="page-section active" id="home">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="animate__animated animate__fadeInUp">
+                        <span class="en-text">Advanced Tense & Verb Master</span>
+                        <span class="bn-text">উন্নত টেন্স ও ক্রিয়া মাস্টার</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        <span class="en-text">Complete English Grammar for SSC Students - Bilingual Learning</span>
+                        <span class="bn-text">এসএসসি শিক্ষার্থীদের জন্য সম্পূর্ণ ইংরেজি ব্যাকরণ - দ্বিভাষিক শেখা</span>
+                    </p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>12</h3>
+                                <p class="en-text">Tenses</p>
+                                <p class="bn-text">টেন্স</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-list-ol"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>50+</h3>
+                                <p class="en-text">Verb Rules</p>
+                                <p class="bn-text">ক্রিয়া নিয়ম</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>100+</h3>
+                                <p class="en-text">Examples</p>
+                                <p class="bn-text">উদাহরণ</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="action-btn primary" onclick="navigateTo('tenses')">
+                            <i class="fas fa-layer-group"></i>
+                            <span class="en-text">Learn Tenses</span>
+                            <span class="bn-text">টেন্স শিখুন</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="navigateTo('verbs')">
+                            <i class="fas fa-infinity"></i>
+                            <span class="en-text">Verb Rules</span>
+                            <span class="bn-text">ক্রিয়া নিয়ম</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="grammar-animation">
+                        <div class="animation-circle">
+                            <div class="inner-circle">
+                                <span>T</span>
+                                <span>V</span>
+                            </div>
+                        </div>
+                        <div class="floating-elements">
+                            <div class="float-el el1">V1</div>
+                            <div class="float-el el2">V2</div>
+                            <div class="float-el el3">V3</div>
+                            <div class="float-el el4">ing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <h2 class="section-title">
+                    <span class="en-text">Why This App?</span>
+                    <span class="bn-text">এই অ্যাপ কেন?</span>
+                </h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="en-text">Bangla-English Mix</h3>
+                        <h3 class="bn-text">বাংলা-ইংরেজি মিশ্রণ</h3>
+                        <p class="en-text">Learn in both languages with detailed explanations</p>
+                        <p class="bn-text">বিস্তারিত ব্যাখ্যা সহ উভয় ভাষায় শিখুন</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="en-text">Mobile Optimized</h3>
+                        <h3 class="bn-text">মোবাইল অপ্টিমাইজড</h3>
+                        <p class="en-text">Designed specifically for mobile phones</p>
+                        <p class="bn-text">বিশেষভাবে মোবাইল ফোনের জন্য ডিজাইনকৃত</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="en-text">SSC Focused</h3>
+                        <h3 class="bn-text">এসএসসি ফোকাসড</h3>
+                        <p class="en-text">Tailored for Bangladesh SSC curriculum</p>
+                        <p class="bn-text">বাংলাদেশ এসএসসি পাঠ্যক্রমের জন্য তৈরি</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="en-text">AI Powered</h3>
+                        <h3 class="bn-text">এআই দ্বারা চালিত</h3>
+                        <p class="en-text">Advanced AI for best learning experience</p>
+                        <p class="bn-text">সেরা শেখার অভিজ্ঞতার জন্য উন্নত এআই</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tenses Section -->
+        <section class="page-section" id="tenses">
+            <div class="section-header">
+                <button class="back-btn" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <span class="en-text">All English Tenses</span>
+                    <span class="bn-text">সমস্ত ইংরেজি টেন্স</span>
+                </h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="present">Present</button>
+                    <button class="filter-tab" data-filter="past">Past</button>
+                    <button class="filter-tab" data-filter="future">Future</button>
+                </div>
+            </div>
+            
+            <div class="content-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="tenseSearch" placeholder="Search tenses...">
+                </div>
+                
+                <div class="tenses-list" id="tensesList">
+                    <!-- Tenses will be loaded from JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Passive Voice Section -->
+        <section class="page-section" id="passive">
+            <div class="section-header">
+                <button class="back-btn" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <span class="en-text">Passive Voice Rules</span>
+                    <span class="bn-text">প্যাসিভ ভয়েস নিয়ম</span>
+                </h2>
+            </div>
+            
+            <div class="content-container">
+                <div class="passive-info">
+                    <div class="info-card">
+                        <h3>
+                            <span class="en-text">What is Passive Voice?</span>
+                            <span class="bn-text">প্যাসিভ ভয়েস কি?</span>
+                        </h3>
+                        <p class="en-text">Passive voice is used when the focus is on the action rather than who performed it.</p>
+                        <p class="bn-text">প্যাসিভ ভয়েস ব্যবহৃত হয় যখন ফোকাস কার্য সম্পাদনকারীর চেয়ে কাজের উপর থাকে।</p>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <h4>
+                            <span class="en-text">General Structure</span>
+                            <span class="bn-text">সাধারণ গঠন</span>
+                        </h4>
+                        <div class="structure-box">
+                            <code>Object + am/is/are/was/were + V3 + by + Subject</code>
+                        </div>
+                    </div>
+                    
+                    <div class="rules-grid" id="passiveRules">
+                        <!-- Passive rules loaded from JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Form of Verbs Section -->
+        <section class="page-section" id="verbs">
+            <div class="section-header">
+                <button class="back-btn" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <span class="en-text">Right Form of Verbs</span>
+                    <span class="bn-text">ক্রিয়ার সঠিক রূপ</span>
+                </h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="rule">Rules</button>
+                    <button class="filter-tab" data-filter="example">Examples</button>
+                </div>
+            </div>
+            
+            <div class="content-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="verbSearch" placeholder="Search verb rules...">
+                </div>
+                
+                <div class="verbs-container" id="verbsContainer">
+                    <!-- Verb rules loaded from JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section class="page-section" id="practice">
+            <div class="section-header">
+                <button class="back-btn" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <span class="en-text">Practice Exercises</span>
+                    <span class="bn-text">অনুশীলনী</span>
+                </h2>
+            </div>
+            
+            <div class="content-container">
+                <div class="practice-cards">
+                    <div class="practice-card" onclick="startExercise('fill')">
+                        <div class="practice-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="practice-content">
+                            <h3 class="en-text">Fill in the Blanks</h3>
+                            <h3 class="bn-text">শূন্যস্থান পূরণ</h3>
+                            <p class="en-text">Practice with verb forms in sentences</p>
+                            <p class="bn-text">বাক্যে ক্রিয়ারূপ অনুশীলন করুন</p>
+                        </div>
+                        <div class="practice-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-card" onclick="startExercise('tense')">
+                        <div class="practice-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="practice-content">
+                            <h3 class="en-text">Tense Identification</h3>
+                            <h3 class="bn-text">টেন্স চিহ্নিতকরণ</h3>
+                            <p class="en-text">Identify correct tenses in sentences</p>
+                            <p class="bn-text">বাক্যে সঠিক টেন্স চিহ্নিত করুন</p>
+                        </div>
+                        <div class="practice-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-card" onclick="startExercise('passive')">
+                        <div class="practice-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="practice-content">
+                            <h3 class="en-text">Active-Passive</h3>
+                            <h3 class="bn-text">এক্টিভ-প্যাসিভ</h3>
+                            <p class="en-text">Convert between active and passive</p>
+                            <p class="bn-text">এক্টিভ ও প্যাসিভের মধ্যে রূপান্তর</p>
+                        </div>
+                        <div class="practice-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-panel">
+                    <h3 class="en-text">Your Progress</h3>
+                    <h3 class="bn-text">আপনার অগ্রগতি</h3>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">0%</div>
+                            <div class="stat-label en-text">Completed</div>
+                            <div class="stat-label bn-text">সম্পন্ন</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label en-text">Exercises</div>
+                            <div class="stat-label bn-text">অনুশীলনী</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label en-text">Correct</div>
+                            <div class="stat-label bn-text">সঠিক</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Upload Section -->
+        <section class="page-section" id="future">
+            <div class="section-header">
+                <button class="back-btn" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <span class="en-text">Upload New Content</span>
+                    <span class="bn-text">নতুন বিষয়বস্তু আপলোড</span>
+                </h2>
+            </div>
+            
+            <div class="content-container">
+                <div class="upload-info">
+                    <div class="info-card">
+                        <h3>
+                            <span class="en-text">Add New Grammar Topics</span>
+                            <span class="bn-text">নতুন ব্যাকরণ বিষয় যোগ করুন</span>
+                        </h3>
+                        <p class="en-text">Upload HTML files for new grammar structures like Connectors, Modals, etc.</p>
+                        <p class="bn-text">সংযোজক, মোডাল ইত্যাদির মত নতুন ব্যাকরণ স্ট্রাকচারের জন্য HTML ফাইল আপলোড করুন।</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h4>
+                            <span class="en-text">Example: Connectors</span>
+                            <span class="bn-text">উদাহরণ: সংযোজক</span>
+                        </h4>
+                        <div class="example-content">
+                            <h5 class="en-text">Types of Connectors:</h5>
+                            <h5 class="bn-text">সংযোজকের প্রকার:</h5>
+                            <ul>
+                                <li class="en-text">Addition: and, also, moreover</li>
+                                <li class="bn-text">সংযোজন: এবং, এছাড়াও, তদুপরি</li>
+                                <li class="en-text">Contrast: but, however, although</li>
+                                <li class="bn-text">বিপরীত: কিন্তু, তবে, যদিও</li>
+                                <li class="en-text">Cause: because, since, as</li>
+                                <li class="bn-text">কারণ: কারণ, যেহেতু, যেমন</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4 class="en-text">Upload HTML File</h4>
+                        <h4 class="bn-text">HTML ফাইল আপলোড করুন</h4>
+                        <p class="en-text">Supported: .html files with grammar content</p>
+                        <p class="bn-text">সমর্থিত: ব্যাকরণ বিষয়বস্তু সহ .html ফাইল</p>
+                        
+                        <div class="upload-actions">
+                            <label for="fileUpload" class="upload-btn">
+                                <i class="fas fa-folder-open"></i>
+                                <span class="en-text">Choose File</span>
+                                <span class="bn-text">ফাইল নির্বাচন</span>
+                            </label>
+                            <input type="file" id="fileUpload" accept=".html" style="display: none;">
+                            <button class="upload-btn" id="demoUpload">
+                                <i class="fas fa-eye"></i>
+                                <span class="en-text">View Demo</span>
+                                <span class="bn-text">ডেমো দেখুন</span>
+                            </button>
+                        </div>
+                        
+                        <div class="upload-preview" id="uploadPreview">
+                            <!-- Preview will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#home" class="bottom-nav-item active">
+            <i class="fas fa-home"></i>
+            <span class="en-text">Home</span>
+            <span class="bn-text">হোম</span>
+        </a>
+        <a href="#tenses" class="bottom-nav-item">
+            <i class="fas fa-layer-group"></i>
+            <span class="en-text">Tenses</span>
+            <span class="bn-text">টেন্স</span>
+        </a>
+        <a href="#verbs" class="bottom-nav-item">
+            <i class="fas fa-infinity"></i>
+            <span class="en-text">Verbs</span>
+            <span class="bn-text">ক্রিয়া</span>
+        </a>
+        <a href="#practice" class="bottom-nav-item">
+            <i class="fas fa-pencil-alt"></i>
+            <span class="en-text">Practice</span>
+            <span class="bn-text">অনুশীলন</span>
+        </a>
+        <a href="#future" class="bottom-nav-item">
+            <i class="fas fa-upload"></i>
+            <span class="en-text">Upload</span>
+            <span class="bn-text">আপলোড</span>
+        </a>
+    </nav>
+
+    <!-- Modal for Content Details -->
+    <div class="modal" id="contentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Content Details</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="tense-data.js"></script>
+    <script src="verbs-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
